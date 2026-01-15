@@ -33,9 +33,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -69,10 +66,8 @@ fun LoginScreen(
     loginViewModel: SignInViewModel = hiltViewModel()
 ) {
     val uiState by loginViewModel.uiState.collectAsStateWithLifecycle()
-    var email by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
     val activity = LocalContext.current
-    var passwordVisible by remember { mutableStateOf(false) }
+
     LaunchedEffect(Unit) {
         loginViewModel.singleEvent.collectLatest { event ->
             when (event) {
@@ -145,8 +140,8 @@ fun LoginScreen(
 
             // Email Field
             OutlinedTextField(
-                value = email,
-                onValueChange = { email = it },
+                value = uiState.email,
+                onValueChange = { loginViewModel.sendIntent(AuthIntent.UpdateEmail(it)) },
                 label = { Text("Email", color = PremierGray) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(
@@ -178,19 +173,19 @@ fun LoginScreen(
 
             // Password Field
             OutlinedTextField(
-                value = password,
-                onValueChange = { password = it },
+                value = uiState.password,
+                onValueChange = { loginViewModel.sendIntent(AuthIntent.UpdatePassword(it)) },
                 label = { Text("Password", color = PremierGray) },
                 singleLine = true,
-                visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                visualTransformation = if (uiState.isPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Password,
                     imeAction = ImeAction.Done
                 ),
                 trailingIcon = {
-                    IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                    IconButton(onClick = { loginViewModel.sendIntent(AuthIntent.TogglePasswordVisibility) }) {
                         Icon(
-                            imageVector = if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,  // Giả định icons
+                            imageVector = if (uiState.isPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
                             contentDescription = "Toggle password visibility",
                             tint = PremierGray
                         )
@@ -221,7 +216,7 @@ fun LoginScreen(
 
             // Sign In Button
             Button(
-                onClick = { /* Handle sign in */ },
+                onClick = { loginViewModel.sendIntent(AuthIntent.SignInWithEmail) },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
                 colors = ButtonDefaults.buttonColors(

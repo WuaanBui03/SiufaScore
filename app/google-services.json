@@ -1,50 +1,42 @@
 {
   "project_info": {
-    "project_number": "565444510394",
-    "firebase_url": "https://minisofascore-default-rtdb.asia-southeast1.firebasedatabase.app",
-    "project_id": "minisofascore",
-    "storage_bucket": "minisofascore.firebasestorage.app"
+    "project_number": "15958980544",
+    "firebase_url": "https://siufascore-60372-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "siufascore-60372",
+    "storage_bucket": "siufascore-60372.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:565444510394:android:8dc3cc67f7888106fa7883",
+        "mobilesdk_app_id": "1:15958980544:android:9b85a9c311af75feb2fa25",
         "android_client_info": {
           "package_name": "com.jerry.ronaldo.siufascore"
         }
       },
       "oauth_client": [
         {
-          "client_id": "565444510394-f31ofau59dollvpuds8j6alu9ke4iqam.apps.googleusercontent.com",
+          "client_id": "15958980544-9fk6fa42saqgqml4tk5dkp8l5k3dp8e3.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.jerry.ronaldo.siufascore",
-            "certificate_hash": "bf572b925c6629be2d9098840f1d428cf0ccc734"
+            "certificate_hash": "80b8353d09ee1ef8fa2c30af9d12ca79e775c57c"
           }
         },
         {
-          "client_id": "565444510394-n3jn1r87j8k8332hdkm8k0u1sijdtv3b.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.jerry.ronaldo.siufascore",
-            "certificate_hash": "9c90ed179008a90e42daa8a7a59b3da2f1025b9d"
-          }
-        },
-        {
-          "client_id": "565444510394-8tq5j6jq8bv9amdl1leek004vhha0do3.apps.googleusercontent.com",
+          "client_id": "15958980544-ksvil5nng92s2vuae1lsvdmjuhibmbn8.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyBazl0l1R_0u0dZbMKuhubV1Kpm96XWwG4"
+          "current_key": "AIzaSyCqBNLAGS3X7dxxecg3jhTno4jzPEhq_dM"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "565444510394-8tq5j6jq8bv9amdl1leek004vhha0do3.apps.googleusercontent.com",
+              "client_id": "15958980544-ksvil5nng92s2vuae1lsvdmjuhibmbn8.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

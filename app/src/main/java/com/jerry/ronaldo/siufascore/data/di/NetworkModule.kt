@@ -187,12 +187,11 @@ object NetworkModule {
     ): Retrofit {
         val contentType = "application/json".toMediaType()
         return Retrofit.Builder()
-            .baseUrl("http://tiendzvd2003.ap-northeast-1.elasticbeanstalk.com/")
+            .baseUrl("http://192.168.0.120:8080/")
             .client(okHttpClient)
             .addConverterFactory(json.asConverterFactory(contentType))
             .build()
     }
-
     @Provides
     @Singleton
     fun provideFootballApiService(@FootballRetrofit retrofit: Retrofit): FootballApiService {

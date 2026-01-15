@@ -2,7 +2,9 @@
 <network-security-config>
     <!-- Cho development server -->
     <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="true">tiendzvd2003.ap-northeast-1.elasticbeanstalk.com</domain>
+        <domain includeSubdomains="true">10.0.2.2</domain>
+        <domain includeSubdomains="true">192.168.0.120</domain>
+        <domain includeSubdomains="true">localhost</domain>
         <!-- Thêm các domain khác nếu cần -->
     </domain-config>
 

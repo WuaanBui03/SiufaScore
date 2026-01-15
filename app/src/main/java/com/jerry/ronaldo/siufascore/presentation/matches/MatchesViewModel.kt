@@ -33,7 +33,7 @@ class MatchesViewModel @Inject constructor(
     private val _competitionId = MutableStateFlow(
         savedStateHandle.get<Int>("competitionId") ?: 39
     )
-    private val _matchday = MutableStateFlow<String?>(null)
+    private val _matchday = MutableStateFlow<String?>("Regular Season - 1")
 
     // Trigger để control data loading
     private val _refreshTrigger = MutableStateFlow(Unit)
@@ -52,32 +52,24 @@ class MatchesViewModel @Inject constructor(
         started = SharingStarted.Lazily,
         initialValue = Resource.Loading
     )
-    private val currentMatchdayFlow = combine(
+  /*  private val currentMatchdayFlow = combine(
         _matchday,
-        leagueInfoFlow
-    ) { userSelectedMatchday, leagueResource ->
-        when {
-            userSelectedMatchday != null -> userSelectedMatchday
-            leagueResource is Resource.Success -> leagueResource.data.currentMatchday.takeIf {
-                it.isNotEmpty()
-            }?.get(0)
-
-            else -> null
-        }
-    }.filterNotNull()
+    ) { userSelectedMatchday,  ->
+        userSelectedMatchday
+    }.filterNotNull()*/
 
     // Matches flow - depends on league info
     @OptIn(ExperimentalCoroutinesApi::class)
     private val matchesFlow = combine(
         _competitionId,
-        currentMatchdayFlow,
+        _matchday,
         _refreshTrigger
     ) { competitionId, matchday, _ ->
         Pair(competitionId, matchday)
     }.flatMapLatest { (competitionId, matchday) ->
         getMatchesByLeagueUseCase(
             competitionId = competitionId,
-            matchDay = matchday
+            matchDay = matchday?:"Regular Season - 1"
         )
     }.stateIn(
         scope = viewModelScope,
@@ -103,7 +95,7 @@ class MatchesViewModel @Inject constructor(
     // Combined UI state
     override val uiState: StateFlow<MatchesState> = combine(
         _competitionId,
-        currentMatchdayFlow,
+        _matchday,
         leagueInfoFlow,
          matchesFlow,
         standingsFlow

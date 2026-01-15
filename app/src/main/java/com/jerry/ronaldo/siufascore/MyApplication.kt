@@ -23,9 +23,6 @@ class MyApplication : Application(), SingletonImageLoader.Factory {
     @Inject lateinit var database :FirebaseDatabase
     override fun onCreate() {
         super.onCreate()
-        /*FacebookSdk.sdkInitialize(applicationContext)
-        AppEventsLogger.activateApp(this)*/
-        // Initialize Google Sign-In
         googleAuthDataSource.initialize(AuthConfig.GOOGLE_WEB_CLIENT_ID)
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
